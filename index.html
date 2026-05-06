@@ -1,117 +1,117 @@
-<!DOCTYPE html>  
-<html lang="uk">  
-<head>  
-<meta charset="UTF-8">  
-<meta name="viewport" content="width=device-width, initial-scale=1.0">  
-<title>Калькулятор терас</title>  
-  
-<style>  
-body {  
-    font-family: Arial, sans-serif;  
-    max-width: 500px;  
-    margin: 30px auto;  
-    padding: 20px;  
-    background: #f7f7f7;  
-}  
-  
-h2 {  
-    text-align: center;  
-}  
-  
-input, select, button {  
-    width: 100%;  
-    padding: 14px;  
-    margin: 10px 0;  
-    font-size: 16px;  
-    border: 1px solid #ccc;  
-    border-radius: 8px;  
-}  
-  
-button {  
-    cursor: pointer;  
-}  
-  
-.result {  
-    margin-top: 20px;  
-    font-size: 20px;  
-    font-weight: bold;  
-    text-align: center;  
-}  
-</style>  
-</head>  
-<body>  
-  
-<h2>Калькулятор терас</h2>  
-  
-<button onclick="newCalculation()">Новий прорахунок</button>  
-  
-<input type="number" id="width" placeholder="Ширина (мм)">  
-<input type="number" id="height" placeholder="Висота (мм)">  
-  
-<select id="material">  
-    <option value="">Оберіть тип конструкції</option>  
-    <option value="12000">Скло Розсувний проєм</option>  
-    <option value="6400">Скло Глухий проєм</option>  
-    <option value="22000">Веранда</option>  
-    <option value="5620">ПВХ розсувне</option>  
-    <option value="7990">Холодний алюміній розсувний</option>  
-    <option value="7850">Холодний алюміній глухий</option>  
-</select>  
-  
-<button onclick="addConstruction()">Додати конструкцію</button>  
-<button onclick="showTotal()">Отримати прорахунок</button>  
-  
-<div class="result" id="result">  
-Загальна сума: 0 грн  
-</div>  
-  
-<script>  
-let total = 0;  
-  
-function newCalculation() {  
-    total = 0;  
-  
-    document.getElementById("width").value = "";  
-    document.getElementById("height").value = "";  
-    document.getElementById("material").value = "";  
-  
-    document.getElementById("result").innerText =  
-        "Загальна сума: 0 грн";  
-  
-    alert("Новий прорахунок розпочато");  
-}  
-  
-function addConstruction() {  
-    let width = parseFloat(document.getElementById("width").value);  
-    let height = parseFloat(document.getElementById("height").value);  
-    let materialPrice = parseFloat(document.getElementById("material").value);  
-  
-    if (!width || !height || !materialPrice) {  
-        alert("Заповніть усі поля");  
-        return;  
-    }  
-  
-    let area = (width / 1000) * (height / 1000);  
-    let price = area * materialPrice;  
-  
-    total += price;  
-  
-    alert(  
-        "Конструкцію додано\n" +  
-        "Площа: " + area.toFixed(2) + " м²\n" +  
-        "Вартість: " + Math.round(price) + " грн"  
-    );  
-  
-    document.getElementById("width").value = "";  
-    document.getElementById("height").value = "";  
-    document.getElementById("material").value = "";  
-}  
-  
-function showTotal() {  
-    document.getElementById("result").innerText =  
-        "Загальна сума: " + Math.round(total) + " грн";  
-}  
-</script>  
-  
-</body>  
-</html>  
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Калькулятор терас</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 20px;
+    background: #f7f7f7;
+}
+
+h2 {
+    text-align: center;
+}
+
+input, select, button {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+button {
+    cursor: pointer;
+}
+
+.result {
+    margin-top: 20px;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+}
+</style>
+</head>
+<body>
+
+<h2>Калькулятор терас</h2>
+
+<button onclick="newCalculation()">Новий прорахунок</button>
+
+<input type="number" id="width" placeholder="Ширина (мм)">
+<input type="number" id="height" placeholder="Висота (мм)">
+
+<select id="material">
+    <option value="">Оберіть тип конструкції</option>
+    <option value="13200">Скло Розсувний проєм</option>
+    <option value="7400">Скло Глухий проєм</option>
+    <option value="26300">Веранда</option>
+    <option value="5620">ПВХ розсувне</option>
+    <option value="7990">Холодний алюміній розсувний</option>
+    <option value="7850">Холодний алюміній глухий</option>
+</select>
+
+<button onclick="addConstruction()">Додати конструкцію</button>
+<button onclick="showTotal()">Отримати прорахунок</button>
+
+<div class="result" id="result">
+Загальна сума: 0 грн
+</div>
+
+<script>
+let total = 0;
+
+function newCalculation() {
+    total = 0;
+
+    document.getElementById("width").value = "";
+    document.getElementById("height").value = "";
+    document.getElementById("material").value = "";
+
+    document.getElementById("result").innerText =
+        "Загальна сума: 0 грн";
+
+    alert("Новий прорахунок розпочато");
+}
+
+function addConstruction() {
+    let width = parseFloat(document.getElementById("width").value);
+    let height = parseFloat(document.getElementById("height").value);
+    let materialPrice = parseFloat(document.getElementById("material").value);
+
+    if (!width || !height || !materialPrice) {
+        alert("Заповніть усі поля");
+        return;
+    }
+
+    let area = (width / 1000) * (height / 1000);
+    let price = area * materialPrice;
+
+    total += price;
+
+    alert(
+        "Конструкцію додано\n" +
+        "Площа: " + area.toFixed(2) + " м²\n" +
+        "Вартість: " + Math.round(price) + " грн"
+    );
+
+    document.getElementById("width").value = "";
+    document.getElementById("height").value = "";
+    document.getElementById("material").value = "";
+}
+
+function showTotal() {
+    document.getElementById("result").innerText =
+        "Загальна сума: " + Math.round(total) + " грн";
+}
+</script>
+
+</body>
+</html>
